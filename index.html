@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Маркет аккаунтов</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg: #0f1012;
+            --card: #181a1f;
+            --card-2: #1f2229;
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+            --accent: #2ea6ff;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 14px 14px 86px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .back-btn {
+            background: var(--card-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 7px 12px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .title {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 700;
+        }
+        .subtitle {
+            margin: 4px 0 14px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+        .hero-card {
+            background: linear-gradient(135deg, #1b2432 0%, #15171c 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+        .hero-badge {
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .hero-title {
+            font-size: 19px;
+            font-weight: 700;
+            margin: 0 0 6px;
+        }
+        .hero-desc {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 0 0 14px;
+        }
+        .primary-btn {
+            background: var(--card-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .search-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .search-input, .select-input {
+            width: 100%;
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 11px 13px;
+            font-size: 14px;
+            outline: none;
+        }
+        .refresh-btn {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0 14px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .select-input {
+            margin-bottom: 10px;
+        }
+        .scam-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 13px 14px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .scam-tag {
+            background: #ff4d4f;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 6px;
+            border-radius: 6px;
+            margin-right: 10px;
+        }
+        .scam-title {
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .scam-sub {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+        .empty-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px 16px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.45;
+            margin-bottom: 14px;
+        }
+        .stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .item-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .item-country {
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .item-meta {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+        .buy-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 14px;
+        }
+        .bottom-nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #14161b;
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 8px 12px;
+            gap: 8px;
+        }
+        .nav-btn {
+            background: transparent;
+            color: var(--muted);
+            border: none;
+            border-radius: 10px;
+            padding: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .nav-btn.active {
+            background: var(--card-2);
+            color: var(--text);
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="view-home">
+        <h1 class="title">Маркет</h1>
+        <p class="subtitle">Выберите направление</p>
+        <div class="hero-card" onclick="openCatalog(false)">
+            <div class="hero-badge">Telegram</div>
+            <h2 class="hero-title">Аккаунты по всему миру</h2>
+            <p class="hero-desc">Выберите страну и год регистрации в каталоге</p>
+            <button class="primary-btn" type="button">Открыть каталог</button>
+        </div>
+    </div>
+
+    <div id="view-catalog" class="hidden">
+        <div class="header">
+            <button class="back-btn" type="button" onclick="openHome()">←</button>
+            <h1 class="title" id="catalog-heading">Telegram</h1>
+        </div>
+
+        <div class="search-row">
+            <input id="search-input" class="search-input" type="text" placeholder="Найти страну" oninput="renderAccounts()">
+            <button class="refresh-btn" type="button" onclick="renderAccounts()" title="Обновить">↻</button>
+        </div>
+
+        <select id="year-select" class="select-input" onchange="renderAccounts()">
+            <option value="">Год регистрации</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="older">До 2024</option>
+        </select>
+
+        <div class="scam-box" onclick="toggleScamFilter()">
+            <div style="display:flex;align-items:center;">
+                <span class="scam-tag">SCAM</span>
+                <div>
+                    <div class="scam-title">Аккаунты со SCAM-меткой</div>
+                    <div class="scam-sub" id="scam-subtext">Отдельная категория аккаунтов</div>
+                </div>
+            </div>
+            <span>›</span>
+        </div>
+
+        <div id="accounts-container"></div>
+
+        <div class="footer-links">
+            <span>Цены и тарифы</span>
+            <span>Поддержка</span>
+            <span>Конфиденциальность</span>
+            <span>Соглашение</span>
+        </div>
+    </div>
+
+    <div id="view-orders" class="hidden">
+        <h1 class="title">Заказы</h1>
+        <p class="subtitle">Ваши покупки и выданные номера</p>
+        <div id="orders-container">
+            <div class="empty-box">У вас пока нет оформленных заказов.</div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <button id="nav-market" class="nav-btn active" type="button" onclick="switchTab('market')">Маркет</button>
+        <button id="nav-orders" class="nav-btn" type="button" onclick="switchTab('orders')">Заказы</button>
+    </div>
+
+    <script>
+        const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+        if (tg) {
+            tg.ready();
+            tg.expand();
+        }
+
+        // Оставь массив пустым [], чтобы показывать экран «Нет доступных аккаунтов, приходите завтра!».
+        // Когда добавишь позиции, они автоматически выстроятся обычной стопкой друг за другом.
+        const accountsData = [
+            // Пример позиции (раскомментируй или замени на свои):
+            // { id: 1, country: "🇺🇸 США", year: 2025, price: 150, scam: false }
+        ];
+
+        let scamOnly = false;
+
+        function openHome() {
+            document.getElementById("view-home").classList.remove("hidden");
+            document.getElementById("view-catalog").classList.add("hidden");
+            document.getElementById("view-orders").classList.add("hidden");
+        }
+
+        function openCatalog(onlyScam) {
+            scamOnly = Boolean(onlyScam);
+            updateScamSubtext();
+            document.getElementById("view-home").classList.add("hidden");
+            document.getElementById("view-orders").classList.add("hidden");
+            document.getElementById("view-catalog").classList.remove("hidden");
+            renderAccounts();
+        }
+
+        function toggleScamFilter() {
+            scamOnly = !scamOnly;
+            updateScamSubtext();
+            renderAccounts();
+        }
+
+        function updateScamSubtext() {
+            const el = document.getElementById("scam-subtext");
+            el.textContent = scamOnly
+                ? "Показаны только SCAM — нажмите, чтобы показать все"
+                : "Отдельная категория аккаунтов";
+        }
+
+        function switchTab(tab) {
+            document.getElementById("nav-market").classList.toggle("active", tab === "market");
+            document.getElementById("nav-orders").classList.toggle("active", tab === "orders");
+            if (tab === "orders") {
+                document.getElementById("view-home").classList.add("hidden");
+                document.getElementById("view-catalog").classList.add("hidden");
+                document.getElementById("view-orders").classList.remove("hidden");
+            } else {
+                openHome();
+            }
+        }
+
+        function renderAccounts() {
+            const query = document.getElementById("search-input").value.trim().toLowerCase();
+            const yearVal = document.getElementById("year-select").value;
+            const container = document.getElementById("accounts-container");
+
+            const filtered = accountsData.filter((acc) => {
+                if (scamOnly && !acc.scam) return false;
+                if (query && !acc.country.toLowerCase().includes(query)) return false;
+                if (yearVal === "older") return Number(acc.year) < 2024;
+                if (yearVal && String(acc.year) !== yearVal) return false;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="empty-box">Нет доступных аккаунтов, приходите завтра!</div>';
+                return;
+            }
+
+            const stack = document.createElement("div");
+            stack.className = "stack";
+
+            filtered.forEach((acc) => {
+                const card = document.createElement("div");
+                card.className = "item-card";
+                card.innerHTML = `
+                    <div>
+                        <div class="item-country">${acc.country}${acc.scam ? " · SCAM" : ""}</div>
+                        <div class="item-meta">Год: ${acc.year} · Цена: ${acc.price} ⭐</div>
+                    </div>
+                    <button class="buy-btn" type="button">Купить</button>
+                `;
+                card.querySelector(".buy-btn").addEventListener("click", () => buyAccount(acc));
+                stack.appendChild(card);
+            });
+
+            container.innerHTML = "";
+            container.appendChild(stack);
+        }
+
+        function buyAccount(acc) {
+            const payload = `num_${acc.id}`;
+            const providerToken = "";
+            const currency = "XTR";
+            const prices = [{ label: `Аккаунт ${acc.country}`, amount: acc.price }];
+
+            if (tg && typeof tg.openInvoice === "function") {
+                tg.openInvoice(payload, providerToken, currency, prices, (status) => {
+                    if (status === "paid") {
+                        tg.showAlert("Оплата прошла! Вернитесь в чат с ботом для получения данных.");
+                        tg.close();
+                    } else if (status !== "cancelled") {
+                        tg.showAlert("Оплата не была завершена.");
+                    }
+                });
+            } else {
+                alert(`Выбран аккаунт: ${acc.country} (${acc.price} ⭐)`);
+            }
+        }
+    </script>
+</body>
+</html>
